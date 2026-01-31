@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krypto Rendite Rechner</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+
+<!-- Zeitadapter für Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+
+
+
+</head>
+<body>
+  <div class="container">
+    <h1>Krypto Rendite Rechner</h1>
+
+    <div id="savedCalculationsContainer">
+  <h2>Gespeicherte Rechnungen</h2>
+  <div id="savedCalculations" class="saved-list"></div>
+   <button id="clearAllBtn" onclick="clearAllCalculations()">Alle löschen</button>
+
+  </div>
+
+   
+    
+
+
+
+      <div class="form-section">
+        <label for="btcAmount">BTC-Menge:</label>
+        <input type="number" id="btcAmount" step="any" placeholder="z. B. 0.06577" required />
+
+        <label for="investedAmount">Investierter Betrag (€):</label>
+        <input type="number" id="investedAmount" step="any" placeholder="z. B. 2100" required />
+
+        <label for="purchaseDate">Kaufdatum:</label>
+        <input type="date" id="purchaseDate" required />
+
+        <button id="calculateBtn">Rendite berechnen</button>
+      </div>
+
+      <div id="result" class="result"></div>
+          <!-- Bitcoin Kursverlauf Abschnitt -->
+            <div id="priceSection">
+              <h2>Bitcoin Kursverlauf</h2>
+              <!-- <label for="rangeSelect">Zeitraum:</label> -->
+               <div class="range-buttons">
+        <button type="button" data-range="1d">1 Tag</button>
+        <button type="button" data-range="7d">7 Tage</button>
+        <button type="button" data-range="30d" class="active">30 Tage</button>
+        <button type="button" data-range="365d">1 Jahr</button>
+        <button type="button" data-range="max">Maximal</button>
+      </div>
+              
+              <div class="chart-container">
+                <canvas id="priceChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Rendite Verlauf Abschnitt -->
+            <div id="btcSection">
+              <h2 id = "btcChartTitle">Rendite-Verlauf</h2>
+              <div class="chart-container">
+                <canvas id="btcChart"></canvas>
+              </div>
+            </div>
+
+       
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
